@@ -53,10 +53,16 @@ Six tabs:
   it cites and any made-up citations. The names stay hidden until you vote for the better
   answer; votes from everyone add up in a leaderboard, next to the test-set results from
   `compare_models.py`.
-- **Habits**: a habit coach. Tell it what you keep putting off; it searches six public-domain
-  self-improvement books (William James on the laws of habit, Franklin's virtue chart, Bennett's
-  *How to Live on 24 Hours a Day*, Allen, Smiles, Marcus Aurelius), cites them as badges
-  ([Self Help, Chapter IX]), and suggests one small habit with a cue, a time and days. When you
+- **Habits**: a habit coach. Tell it what you keep putting off; it searches 20 public-domain
+  classics (William James on the laws of habit, Franklin, Bennett, Smiles, Seneca, Epictetus,
+  Marcus Aurelius, Emerson, Dewey's *How We Think*, Hilty, Hamerton, Esenwein and Carnegie's
+  *The Art of Public Speaking*, ...) and 21 peer-reviewed open-access research articles (habit
+  formation, implementation intentions and mental contrasting from Gollwitzer and Oettingen,
+  grit and self-control from Duckworth, retrieval practice from Karpicke, spaced learning,
+  micro-breaks, procrastination, sleep, phone use, mindfulness, exercise). It pairs a book's
+  advice with the research behind it, cites both as badges ([Self Help, Chapter IX],
+  [Singh et al. 2024, Discussion]), and suggests one small habit with a cue, a time and days.
+  "Sources" lists every book and article with its link and license. When you
   agree it saves a plan as *pending*: only your **Approve** button activates it, and then offers
   a weekly calendar reminder (.ics, in your browser's time zone). Check in each day (done /
   skipped + why), see adherence, streak and the last 14 days, and ask for a **Weekly review**.
@@ -111,7 +117,8 @@ lecture title shown in the app.
 ## Run
 ```bash
 python ingest.py                     # build the index (re-run whenever slides change)
-python books.py                      # build the habit books' index (Habits tab)
+python get_sources.py                # download the Habits tab's books and articles
+python books.py                      # build their index (Habits tab)
 python books.py --eval               # its hit rate and refusal accuracy (eval/books_test_set.jsonl)
 python rag.py "What is RAG?"         # quick test in the terminal
 python -m streamlit run app.py       # website at http://localhost:8501
@@ -239,7 +246,7 @@ correctness"), which all three models cited.
 pip install pytest
 python -m pytest -q
 ```
-662 tests in `tests/` cover keyword search, lecture mentions (English, Korean, Russian),
+680 tests in `tests/` cover keyword search, lecture mentions (English, Korean, Russian),
 language detection, slide titles and footer numbers (on PDFs generated in the test), merging,
 the lecture filter, translation of cross-language questions, refusals, model fallback and
 cooldowns across providers (including Groq's "try again in ..." limits), choosing a model,
@@ -247,7 +254,8 @@ hiding `<think>` reasoning, streaming, citation formats, related-slide suggestio
 practice-question checks, lecture summaries (what is sent, the length limit, which model
 writes them), the mini games' files, the saved-answer cache, and the habit coach (its tool
 loop and fallback, plan checks, the Approve rule, check-ins and streaks, the progress file,
-calendar reminders, book search and citations); most of them check that every
+calendar reminders, book and article search, citations, and the source downloader's
+license check and text clean-up); most of them check that every
 interface text has a Russian and a Korean version using the same values. They use a fake embedder and a fake AI
 client, so they run in under a second with no API key, no internet, no Streamlit and no
 PyTorch. GitHub Actions runs them on every push (`.github/workflows/tests.yml`).
@@ -258,7 +266,8 @@ PyTorch. GitHub Actions runs them on every push (`.github/workflows/tests.yml`).
 | `ingest.py` | PDFs -> one chunk per slide (text, title, printed slide number) -> embeddings |
 | `rag.py` | search (hybrid + translation), prompts, model calls across providers, practice questions, lecture summaries |
 | `config.py` | settings and the provider list |
-| `books.py` | habit books (`data/books/`) -> passages -> embeddings (`index/books/`), and their search |
+| `get_sources.py` | downloads the Habits tab's sources: public-domain books (Gutenberg) and CC BY / CC0 articles (PubMed Central), checking each article's license |
+| `books.py` | books (`data/books/`) and articles (`data/articles/`) -> passages -> embeddings (`index/books/`), and their search |
 | `coach.py` | the habit coach: prompt, tools, tool loop, plans and check-ins, progress file, calendar reminders |
 | `answer_cache.py`, `warm_cache.py` | saved answers and lecture summaries for an instant demo |
 | `app.py` | the website: page setup, sidebar, tabs |
@@ -407,3 +416,20 @@ not that it says what the sentence claims; that still needs a reader.
    OPENROUTER_API_KEY = "your-key"         # optional
    ```
    Every push to `main` redeploys the site.
+
+## Habits tab sources
+Only texts that may be republished are used, since the site is public and the index holds their
+full text. Modern habit books and blog posts (*Atomic Habits*, *The Power of Habit*, ...) are
+copyrighted, so they are not included even where copies are online. `get_sources.py` lists:
+- **20 books** from Project Gutenberg (public domain in the US); `data/books/books.json` has each
+  one's author and link.
+- **21 research articles** from PubMed Central, open access under CC BY 3.0/4.0. The script
+  reads each article's license from its own XML and skips anything else (e.g. "Making health
+  habitual", BJGP 2012, is free to read but copyrighted). Methods sections, tables, figures and
+  citation markers are left out; the abstract, introduction, results and discussion are kept.
+  `data/articles/articles.json` has each one's authors, title, journal, DOI and license, shown in
+  the tab's "Sources" list as CC BY requires.
+
+`python books.py --eval` (31 in-scope and 10 off-topic questions): the right source is among
+the passages for 27 of 31 (0.87); each search returns the 4 best book passages and the 3 best
+article passages, at most 2 from one source.

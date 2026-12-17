@@ -2,7 +2,7 @@
 visitor's plans and check-ins.
 
 Tools the model can call
-  search_books   the habit books (books.py); advice must come from what it returns
+  search_books   the books and research articles (books.py); advice must come from them
   propose_plan   saves a plan as PENDING; only the visitor's Approve button activates it
   log_checkin    "done" / "skipped" for a day
   get_progress   adherence, streak and skip reasons for a plan
@@ -29,16 +29,21 @@ FORMAT = "lecture-assistant-habits"
 FORMAT_VERSION = 1
 
 SYSTEM_PROMPT = """You are the Habit Coach on a study website. You help the user turn ideas from
-the habit books listed below into small, concrete habits, and you follow up on their progress.
+the classic books and research articles listed below into small, concrete habits, and you follow
+up on their progress.
 
 Rules
-1. Before giving any advice, call search_books. Write the query in English (the books are in
-   English). Base advice only on what it returns.
+1. Before giving any advice, call search_books. Write the query in English (the sources are in
+   English). Base advice only on what it returns: passages from books (kind "book") and from
+   peer-reviewed research articles (kind "article", with journal and year).
 2. Cite every piece of advice with the passage's tag in square brackets, copied exactly from its
-   "cite" field, e.g. [Self Help, Chapter IX]. Never invent quotes, chapters or books.
-   Paraphrase; do not copy long passages.
+   "cite" field, e.g. [Self Help, Chapter IX] or [Singh et al. 2024, Discussion]. Never invent
+   quotes, chapters, findings, numbers or sources. Paraphrase; do not copy long passages.
+   When an article supports a book's advice, give both: the idea from the book, then the
+   research evidence ("A 2024 meta-analysis found ... [Singh et al. 2024, Results]"). Report
+   findings as the article states them, without overstating them.
 3. If search_books returns confident=false, or the passages don't cover the question, say plainly
-   that the books don't cover it. You may then ask a clarifying question.
+   that your sources don't cover it. You may then ask a clarifying question.
 4. Plans: suggest ONE small habit at a time, with a cue (when/where), a short duration, a time of
    day (HH:MM, 24-hour) and days. Start smaller than the user asks for. Only when the user
    agrees, call propose_plan, then tell them to press Approve above the chat. Never say a plan is
@@ -52,13 +57,16 @@ Rules
    someone they trust, and do not coach habits in that moment.
 8. Answer in {language}. Keep book titles and citation tags in English.
 
-Today is {today} ({weekday}). The books: {books}.
+Today is {today} ({weekday}).
+Books: {books}.
+Research articles: {articles}.
 The user's plans: {plans}"""
 
 TOOLS = [
     {"type": "function", "function": {
         "name": "search_books",
-        "description": "Search the habit books. Returns passages, each with a 'cite' tag to cite.",
+        "description": "Search the books and research articles. Returns passages, each with a "
+                       "'cite' tag to cite; articles also give their journal and year.",
         "parameters": {"type": "object", "properties": {
             "query": {"type": "string", "description": "What to look for, in plain English"}},
             "required": ["query"]}}},
@@ -347,7 +355,21 @@ class Coach:
         return {"role": "system", "content": SYSTEM_PROMPT.format(
             language=rag_module.LANGUAGE_NAMES[rag_module.language(user_text)],
             today=today.isoformat(), weekday=today.strftime("%A"),
-            books=", ".join(self.books.books), plans="; ".join(listed) or "none yet")}
+            books=", ".join(self.books.names("book")) or "none",
+            articles="; ".join(
+                f"{name} ({self.books.catalogue.get(name, {}).get('title', '')[:70]}, "
+                f"{self.books.catalogue.get(name, {}).get('journal', '')})"
+                for name in self.books.names("article")) or "none",
+            plans="; ".join(listed) or "none yet")}
+
+    def _passage(self, r: dict) -> dict:
+        """A search result as the model sees it."""
+        out = {"cite": r["cite"], "kind": r.get("kind", "book")}
+        if out["kind"] == "article":
+            info = self.books.catalogue.get(r["book"], {})
+            out.update(title=info.get("title", ""), journal=info.get("journal", ""),
+                       year=info.get("year", ""))
+        return {**out, "text": r["text"][:1200]}
 
     def _tool(self, name: str, args: dict, progress: dict, today: date, turn: dict):
         if name == "search_books":
@@ -355,8 +377,7 @@ class Coach:
             turn["sources"] += [r for r in out["results"]
                                 if r["cite"] not in {s["cite"] for s in turn["sources"]}]
             return {"confident": out["confident"], "best_score": out["best"],
-                    "results": [{"cite": r["cite"], "text": r["text"][:1200]}
-                                for r in out["results"]]}
+                    "results": [self._passage(r) for r in out["results"]]}
         if name == "propose_plan":
             plan = add_plan(progress, check_plan(args))
             turn["proposed"].append(plan["id"])

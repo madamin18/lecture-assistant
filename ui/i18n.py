@@ -75,10 +75,20 @@ EN = {
     "compare": ":material/compare_arrows: Compare models",
     "habits": ":material/self_improvement: Habits",
     # Habits tab
-    "hb_caption": "A habit coach: it turns advice from six classic self-improvement books into "
-                  "one small habit at a time. Every tip cites its book, and nothing is scheduled "
-                  "until you press **Approve**.",
-    "hb_no_books": "The habit books aren't indexed yet: run `python books.py`, then reload.",
+    "hb_caption": "A habit coach: it turns advice from {books} classic books and {articles} "
+                  "peer-reviewed research articles into one small habit at a time. Every tip "
+                  "cites its source, and nothing is scheduled until you press **Approve**.",
+    "hb_sources_list": lambda books, articles: f"Sources: {books} books, {articles} research "
+                                                f"articles",
+    "hb_sources_intro": "Only texts that may be shared freely: public-domain books from Project "
+                        "Gutenberg, and open-access articles under a Creative Commons license "
+                        "(the article sections that describe methods are left out).",
+    "hb_kind_book": "Book",
+    "hb_kind_article": "Research",
+    "hb_license": "license",
+    "hb_public_domain": "public domain",
+    "hb_no_books": "The habit sources aren't indexed yet: run `python get_sources.py` and "
+                   "`python books.py`, then reload.",
     "hb_tab_note": "Your plans and check-ins are kept only in this browser tab. Use **Save "
                    "progress** to keep them, and **Restore progress** next time.",
     "hb_review": "Weekly review",
@@ -424,11 +434,22 @@ RU = {
     "compare": ":material/compare_arrows: Сравнить модели",
     "habits": ":material/self_improvement: Привычки",
     # Habits tab
-    "hb_caption": "Коуч по привычкам: превращает советы из шести классических книг о "
-                  "саморазвитии в одну маленькую привычку за раз. Каждый совет ссылается на "
-                  "книгу, и ничего не попадает в расписание, пока вы не нажмёте **Одобрить**.",
-    "hb_no_books": "Книги о привычках ещё не проиндексированы: запустите `python books.py` и "
-                   "обновите страницу.",
+    "hb_caption": "Коуч по привычкам: превращает советы из классических книг ({books}) и "
+                  "рецензируемых научных статей ({articles}) в одну маленькую привычку за раз. "
+                  "Каждый совет ссылается на источник, и ничего не попадает в расписание, пока "
+                  "вы не нажмёте **Одобрить**.",
+    "hb_sources_list": lambda books, articles: (
+        f"Источники: {books} {plural_ru(books, 'книга', 'книги', 'книг')}, {articles} "
+        f"{plural_ru(articles, 'научная статья', 'научные статьи', 'научных статей')}"),
+    "hb_sources_intro": "Только тексты, которыми можно свободно делиться: книги в общественном "
+                        "достоянии из Project Gutenberg и статьи в открытом доступе под "
+                        "лицензией Creative Commons (разделы о методах исследования опущены).",
+    "hb_kind_book": "Книга",
+    "hb_kind_article": "Исследование",
+    "hb_license": "лицензия",
+    "hb_public_domain": "общественное достояние",
+    "hb_no_books": "Источники ещё не проиндексированы: запустите `python get_sources.py` "
+                   "и `python books.py`, затем обновите страницу.",
     "hb_tab_note": "Планы и отметки хранятся только в этой вкладке браузера. Нажмите "
                    "**Сохранить прогресс**, чтобы не потерять их, а в следующий раз — "
                    "**Восстановить прогресс**.",
@@ -791,11 +812,19 @@ KO = {
     "compare": ":material/compare_arrows: 모델 비교",
     "habits": ":material/self_improvement: 습관",
     # Habits tab
-    "hb_caption": "습관 코치: 고전 자기계발서 여섯 권의 조언을 한 번에 하나씩 작은 습관으로 "
-                  "바꿔 줍니다. 모든 조언에는 출처 책이 표시되며, **승인**을 누르기 전에는 "
-                  "아무것도 일정에 추가되지 않습니다.",
-    "hb_no_books": "습관 책이 아직 색인되지 않았습니다. `python books.py`를 실행한 뒤 "
-                   "새로고침하세요.",
+    "hb_caption": "습관 코치: 고전 {books}권과 동료 심사 연구 논문 {articles}편의 조언을 한 번에 "
+                  "하나씩 작은 습관으로 바꿔 줍니다. 모든 조언에는 출처가 표시되며, **승인**을 "
+                  "누르기 전에는 아무것도 일정에 추가되지 않습니다.",
+    "hb_sources_list": lambda books, articles: f"출처: 책 {books}권, 연구 논문 {articles}편",
+    "hb_sources_intro": "자유롭게 공유할 수 있는 자료만 사용합니다: Project Gutenberg의 퍼블릭 "
+                        "도메인 책과 크리에이티브 커먼즈 라이선스의 오픈 액세스 논문 (연구 방법 "
+                        "부분은 제외).",
+    "hb_kind_book": "책",
+    "hb_kind_article": "연구",
+    "hb_license": "라이선스",
+    "hb_public_domain": "퍼블릭 도메인",
+    "hb_no_books": "출처가 아직 색인되지 않았습니다. `python get_sources.py`와 "
+                   "`python books.py`를 실행한 뒤 새로고침하세요.",
     "hb_tab_note": "계획과 체크인은 이 브라우저 탭에만 저장됩니다. **진행 상황 저장**으로 "
                    "파일에 보관하고, 다음에 **진행 상황 복원**으로 불러오세요.",
     "hb_review": "주간 점검",

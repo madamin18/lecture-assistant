@@ -1,0 +1,233 @@
+{
+ "Singh et al. 2024": {
+  "kind": "article",
+  "title": "Time to Form a Habit: A Systematic Review and Meta-Analysis of Health Behaviour Habit Formation and Its Determinants",
+  "journal": "Healthcare",
+  "year": "2024",
+  "authors": "Singh B, Murphy A, Maher C, Smith A",
+  "doi": "10.3390/healthcare12232488",
+  "pmcid": "PMC11641623",
+  "url": "https://doi.org/10.3390/healthcare12232488",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Gardner et al. 2014": {
+  "kind": "article",
+  "title": "Putting habit into practice, and practice into habit: a process evaluation and exploration of the acceptability of a habit-based dietary behaviour change intervention",
+  "journal": "The International Journal of Behavioral Nutrition and Physical Activity",
+  "year": "2014",
+  "authors": "Gardner B, Sheals K, Wardle J, McGowan L",
+  "doi": "10.1186/s12966-014-0135-7",
+  "pmcid": "PMC4216661",
+  "url": "https://doi.org/10.1186/s12966-014-0135-7",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Judah et al. 2018": {
+  "kind": "article",
+  "title": "Exploratory study of the impact of perceived reward on habit formation",
+  "journal": "BMC Psychology",
+  "year": "2018",
+  "authors": "Judah G, Gardner B, Kenward M, DeStavola B, Aunger R",
+  "doi": "10.1186/s40359-018-0270-z",
+  "pmcid": "PMC6302524",
+  "url": "https://doi.org/10.1186/s40359-018-0270-z",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Ma et al. 2023": {
+  "kind": "article",
+  "title": "Effects of habit formation interventions on physical activity habit strength: meta-analysis and meta-regression",
+  "journal": "The International Journal of Behavioral Nutrition and Physical Activity",
+  "year": "2023",
+  "authors": "Ma H, Wang A, Pei R, Piao M",
+  "doi": "10.1186/s12966-023-01493-3",
+  "pmcid": "PMC10498635",
+  "url": "https://doi.org/10.1186/s12966-023-01493-3",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Melnikoff et al. 2021": {
+  "kind": "article",
+  "title": "Editorial: On the Nature and Scope of Habits and Model-Free Control",
+  "journal": "Frontiers in Psychology",
+  "year": "2021",
+  "authors": "Melnikoff D, Bargh J, Wood W",
+  "doi": "10.3389/fpsyg.2021.760841",
+  "pmcid": "PMC8566331",
+  "url": "https://doi.org/10.3389/fpsyg.2021.760841",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Wieber et al. 2015": {
+  "kind": "article",
+  "title": "Promoting the translation of intentions into action by implementation intentions: behavioral effects and physiological correlates",
+  "journal": "Frontiers in Human Neuroscience",
+  "year": "2015",
+  "authors": "Wieber F, Thürmer J, Gollwitzer P",
+  "doi": "10.3389/fnhum.2015.00395",
+  "pmcid": "PMC4500900",
+  "url": "https://doi.org/10.3389/fnhum.2015.00395",
+  "license": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "Wang et al. 2021": {
+  "kind": "article",
+  "title": "A Meta-Analysis of the Effects of Mental Contrasting With Implementation Intentions on Goal Attainment",
+  "journal": "Frontiers in Psychology",
+  "year": "2021",
+  "authors": "Wang G, Wang Y, Gai X",
+  "doi": "10.3389/fpsyg.2021.565202",
+  "pmcid": "PMC8149892",
+  "url": "https://doi.org/10.3389/fpsyg.2021.565202",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Oettingen and Schwörer 2013": {
+  "kind": "article",
+  "title": "Mind wandering via mental contrasting as a tool for behavior change",
+  "journal": "Frontiers in Psychology",
+  "year": "2013",
+  "authors": "Oettingen G, Schwörer B",
+  "doi": "10.3389/fpsyg.2013.00562",
+  "pmcid": "PMC3759023",
+  "url": "https://doi.org/10.3389/fpsyg.2013.00562",
+  "license": "http://creativecommons.org/licenses/by/3.0/"
+ },
+ "Karpicke et al. 2016": {
+  "kind": "article",
+  "title": "Retrieval-Based Learning: Positive Effects of Retrieval Practice in Elementary School Children",
+  "journal": "Frontiers in Psychology",
+  "year": "2016",
+  "authors": "Karpicke J, Blunt J, Smith M",
+  "doi": "10.3389/fpsyg.2016.00350",
+  "pmcid": "PMC4786565",
+  "url": "https://doi.org/10.3389/fpsyg.2016.00350",
+  "license": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "Donker et al. 2022": {
+  "kind": "article",
+  "title": "Retrieval practice and spaced learning: preventing loss of knowledge in Dutch medical sciences students in an ecologically valid setting",
+  "journal": "BMC Medical Education",
+  "year": "2022",
+  "authors": "Donker S, Vorstenbosch M, Gerhardus M, Thijssen D",
+  "doi": "10.1186/s12909-021-03075-y",
+  "pmcid": "PMC8793259",
+  "url": "https://doi.org/10.1186/s12909-021-03075-y",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Versteeg et al. 2019": {
+  "kind": "article",
+  "title": "Conceptualising spaced learning in health professions education: A scoping review",
+  "journal": "Medical Education",
+  "year": "2019",
+  "authors": "Versteeg M, Hendriks R, Thomas A, Ommering B, Steendijk P",
+  "doi": "10.1111/medu.14025",
+  "pmcid": "PMC7064953",
+  "url": "https://doi.org/10.1111/medu.14025",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Albulescu et al. 2022": {
+  "kind": "article",
+  "title": "\"Give me a break!\" A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance",
+  "journal": "PLoS ONE",
+  "year": "2022",
+  "authors": "Albulescu P, Macsinga I, Rusu A, Sulea C, Bodnaru A, Tulbure B",
+  "doi": "10.1371/journal.pone.0272460",
+  "pmcid": "PMC9432722",
+  "url": "https://doi.org/10.1371/journal.pone.0272460",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Amarnath et al. 2023": {
+  "kind": "article",
+  "title": "Effectiveness of a guided internet-based intervention for procrastination among university students – A randomized controlled trial study protocol",
+  "journal": "Internet Interventions",
+  "year": "2023",
+  "authors": "Amarnath A, Ozmen S, Struijs S, de Wit L, Cuijpers P",
+  "doi": "10.1016/j.invent.2023.100612",
+  "pmcid": "PMC10009202",
+  "url": "https://doi.org/10.1016/j.invent.2023.100612",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Mutter et al. 2023": {
+  "kind": "article",
+  "title": "StudiCare procrastination - Randomized controlled non-inferiority trial of a persuasive design-optimized internet- and mobile-based intervention with digital coach targeting procrastination in college students",
+  "journal": "BMC Psychology",
+  "year": "2023",
+  "authors": "Mutter A, Küchler A, Idrees A, Kählke F, Terhorst Y, Baumeister H",
+  "doi": "10.1186/s40359-023-01312-1",
+  "pmcid": "PMC10496391",
+  "url": "https://doi.org/10.1186/s40359-023-01312-1",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Eskreis-Winkler et al. 2013": {
+  "kind": "article",
+  "title": "The grit effect: predicting retention in the military, the workplace, school and marriage",
+  "journal": "Frontiers in Psychology",
+  "year": "2013",
+  "authors": "Eskreis-Winkler L, Shulman E, Beal S, Duckworth A",
+  "doi": "10.3389/fpsyg.2014.00036",
+  "pmcid": "PMC3910317",
+  "url": "https://doi.org/10.3389/fpsyg.2014.00036",
+  "license": "http://creativecommons.org/licenses/by/3.0/"
+ },
+ "Duckworth et al. 2013": {
+  "kind": "article",
+  "title": "Life Stress Impairs Self-Control in Early Adolescence",
+  "journal": "Frontiers in Psychology",
+  "year": "2013",
+  "authors": "Duckworth A, Kim B, Tsukayama E",
+  "doi": "10.3389/fpsyg.2012.00608",
+  "pmcid": "PMC3581033",
+  "url": "https://doi.org/10.3389/fpsyg.2012.00608",
+  "license": "http://creativecommons.org/licenses/by/3.0/"
+ },
+ "Phillips et al. 2017": {
+  "kind": "article",
+  "title": "Irregular sleep/wake patterns are associated with poorer academic performance and delayed circadian and sleep/wake timing",
+  "journal": "Scientific Reports",
+  "year": "2017",
+  "authors": "Phillips A, Clerx W, O’Brien C, Sano A, Barger L, Picard R et al.",
+  "doi": "10.1038/s41598-017-03171-4",
+  "pmcid": "PMC5468315",
+  "url": "https://doi.org/10.1038/s41598-017-03171-4",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Suardiaz-Muro et al. 2023": {
+  "kind": "article",
+  "title": "Sleep quality and sleep deprivation: relationship with academic performance in university students during examination period",
+  "journal": "Sleep and Biological Rhythms",
+  "year": "2023",
+  "authors": "Suardiaz-Muro M, Ortega-Moreno M, Morante-Ruiz M, Monroy M, Ruiz M, Martín-Plasencia P et al.",
+  "doi": "10.1007/s41105-023-00457-1",
+  "pmcid": "PMC10900033",
+  "url": "https://doi.org/10.1007/s41105-023-00457-1",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Rathakrishnan et al. 2021": {
+  "kind": "article",
+  "title": "Smartphone Addiction and Sleep Quality on Academic Performance of University Students: An Exploratory Research",
+  "journal": "International Journal of Environmental Research and Public Health",
+  "year": "2021",
+  "authors": "Rathakrishnan B, Bikar Singh S, Kamaluddin M, Yahaya A, Mohd Nasir M, Ibrahim F et al.",
+  "doi": "10.3390/ijerph18168291",
+  "pmcid": "PMC8394437",
+  "url": "https://doi.org/10.3390/ijerph18168291",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Sousa et al. 2021": {
+  "kind": "article",
+  "title": "Brief mindfulness-based training and mindfulness trait attenuate psychological stress in university students: a randomized controlled trial",
+  "journal": "BMC Psychology",
+  "year": "2021",
+  "authors": "Sousa G, Lima-Araújo G, Araújo D, Sousa M",
+  "doi": "10.1186/s40359-021-00520-x",
+  "pmcid": "PMC7852130",
+  "url": "https://doi.org/10.1186/s40359-021-00520-x",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Wunsch et al. 2021": {
+  "kind": "article",
+  "title": "The Tridirectional Relationship among Physical Activity, Stress, and Academic Performance in University Students: A Systematic Review and Meta-Analysis",
+  "journal": "International Journal of Environmental Research and Public Health",
+  "year": "2021",
+  "authors": "Wunsch K, Fiedler J, Bachert P, Woll A",
+  "doi": "10.3390/ijerph18020739",
+  "pmcid": "PMC7830011",
+  "url": "https://doi.org/10.3390/ijerph18020739",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+ }
+}

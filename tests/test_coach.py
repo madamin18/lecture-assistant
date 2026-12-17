@@ -236,3 +236,52 @@ def test_complete_skips_empty_replies():
     assert make_rag(client=client).complete([{"role": "user", "content": "x"}], info).content \
         == "ok"
     assert info["model"] == "m2"
+
+
+# ---------- research articles ----------
+ARTICLE_CHUNKS = BOOK_CHUNKS + [
+    {"book": "Singh et al. 2024", "where": "Discussion", "kind": "article",
+     "title": "Time to form a habit", "text": "Habits form in a median of two months of daily "
+     "repetition; habits form faster with morning routines."},
+    {"book": "Big Book", "where": "Chapter I", "text": "habits habits habits form form form one"},
+    {"book": "Big Book", "where": "Chapter II", "text": "habits habits form form form two"},
+    {"book": "Big Book", "where": "Chapter III", "text": "habits habits form form form three"},
+]
+for _c in ARTICLE_CHUNKS:
+    _c["cite"] = books.cite_tag(_c)
+CATALOGUE = {"Singh et al. 2024": {"kind": "article", "title": "Time to form a habit",
+                                   "journal": "Healthcare", "year": "2024"}}
+
+
+def article_search():
+    embedder = FakeEmbedder()
+    return books.BookSearch(ARTICLE_CHUNKS, books.embed(ARTICLE_CHUNKS, embedder), embedder,
+                            CATALOGUE)
+
+
+def test_articles_are_searched_separately_and_one_source_cant_fill_the_list():
+    out = article_search().search("how do habits form", k=3, k_articles=1)
+    kinds = [r.get("kind", "book") for r in out["results"]]
+    assert kinds == ["book", "book", "book", "article"]
+    assert sum(r["book"] == "Big Book" for r in out["results"]) <= config.BOOK_MAX_PER_SOURCE
+
+
+def test_coach_sees_articles_with_journal_and_year():
+    client = ToolClient({"m1": [calls(tool_call("search_books", {"query": "habits form"})),
+                                "ok"]})
+    coach.Coach(make_rag(client=client), article_search()).run(
+        coach.new_progress(), [], "how long?", TODAY)
+    system = client.calls[0]["messages"][0]["content"]
+    assert "Singh et al. 2024 (Time to form a habit, Healthcare)" in system
+    assert "Big Book" in system.split("Research articles:")[0]
+    passages = json.loads(client.calls[1]["messages"][-1]["content"])["results"]
+    article = next(p for p in passages if p["kind"] == "article")
+    assert (article["journal"], article["year"], article["cite"]) == (
+        "Healthcare", "2024", "Singh et al. 2024, Discussion")
+
+
+def test_article_section_numbers_are_dropped_from_citations(tmp_path):
+    path = tmp_path / "Singh et al. 2024 - Time to form.md"
+    path.write_text("# Abstract\nHabits take time to form, often weeks.\n\n"
+                    "# 4.1. Discussion\nForming habits took a median of two months.\n")
+    assert [r["where"] for r in books.read_notes(path)] == ["Abstract", "Discussion"]

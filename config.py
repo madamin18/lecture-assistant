@@ -159,15 +159,19 @@ DEMO_QUESTIONS_KO = {
 # The books are plain-text Project Gutenberg files (or your own notes / PDFs) in BOOKS_DIR;
 # `python books.py` indexes them into BOOK_INDEX_DIR with the same search model as the slides.
 BOOKS_DIR = "data/books"
+ARTICLES_DIR = "data/articles"   # open-access research articles (get_sources.py)
 BOOK_INDEX_DIR = "index/books"
 BOOK_CHUNK_WORDS = 220    # words per passage (books have no slides, so they are cut by length)
 BOOK_CHUNK_OVERLAP = 40   # words repeated between neighbouring passages
-BOOK_TOP_K = 6            # passages the coach gets per search
-# The coach is told the books don't cover a question if the best passage scores below this.
-# Measured with `python books.py --eval` (eval/books_test_set.jsonl, 16 in-scope + 8 off-topic):
-# in-scope 0.823-0.894, off-topic 0.782-0.828. They overlap a little, so 0.82 never blocks an
-# in-scope question (refusal accuracy 0.92; 0.83 gives 0.96 but refuses one real question);
-# the prompt's "say the books don't cover it" rule handles the rest.
+BOOK_TOP_K = 4            # book passages the coach gets per search
+ARTICLE_TOP_K = 3         # ... plus this many passages from research articles
+BOOK_MAX_PER_SOURCE = 2   # passages from one book or article per search (Pushing to the Front
+                          # alone has 1,427 passages and otherwise filled most results)
+# The coach is told the sources don't cover a question if the best passage scores below this.
+# Measured with `python books.py --eval` (eval/books_test_set.jsonl, 31 in-scope + 10 off-topic
+# questions, 20 books + 21 articles): in-scope 0.823-0.901, off-topic 0.771-0.834. They overlap a
+# little, so 0.82 never blocks an in-scope question (refusal accuracy 0.90; 0.84 gives 0.98 but
+# refuses one real question); the prompt's "say they don't cover it" rule handles the rest.
 BOOK_MIN_SCORE = 0.82
 COACH_MAX_TOOL_ROUNDS = 6   # model calls per message (search, propose a plan, answer, ...)
 COACH_TEMPERATURE = 0.3

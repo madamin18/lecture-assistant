@@ -22,3 +22,20 @@
 {"question": "How many calories are in a banana?", "should_refuse": true}
 {"question": "Explain how a transformer neural network works.", "should_refuse": true}
 {"question": "Give me a recipe for kimchi fried rice.", "should_refuse": true}
+{"question": "How long does it take for a new habit to become automatic?", "book": "Singh et al. 2024", "should_refuse": false}
+{"question": "Do short breaks during work reduce fatigue and boost energy?", "book": "Albulescu et al. 2022", "should_refuse": false}
+{"question": "Is testing myself better than rereading my notes?", "book": ["Karpicke et al. 2016", "Donker et al. 2022"], "should_refuse": false}
+{"question": "Does going to bed at irregular times hurt my grades?", "book": ["Phillips et al. 2017", "Suardiaz-Muro et al. 2023"], "should_refuse": false}
+{"question": "How do if-then plans help me follow through on my intentions?", "book": ["Wieber et al. 2015", "Wang et al. 2021"], "should_refuse": false}
+{"question": "Does heavy phone use hurt my sleep and my grades?", "book": "Rathakrishnan et al. 2021", "should_refuse": false}
+{"question": "Do enjoyable habits become automatic faster?", "book": "Judah et al. 2018", "should_refuse": false}
+{"question": "Can a short mindfulness practice lower stress for students?", "book": "Sousa et al. 2021", "should_refuse": false}
+{"question": "Does grit predict who keeps going instead of quitting?", "book": "Eskreis-Winkler et al. 2013", "should_refuse": false}
+{"question": "Can an online program help students stop procrastinating?", "book": ["Amarnath et al. 2023", "Mutter et al. 2023"], "should_refuse": false}
+{"question": "How do I develop a taste for reading great literature?", "book": "Literary Taste", "should_refuse": false}
+{"question": "Why is life short only for those who waste their time?", "book": "Minor Dialogues", "should_refuse": false}
+{"question": "How can I train my brain to control my thoughts every day?", "book": ["The Human Machine", "Mental Efficiency"], "should_refuse": false}
+{"question": "How do I overcome stage fright when I give a presentation?", "book": "The Art of Public Speaking", "should_refuse": false}
+{"question": "Why should I trust myself instead of imitating others?", "book": "Essays First Series", "should_refuse": false}
+{"question": "Who won the football World Cup in 2022?", "should_refuse": true}
+{"question": "How do I install Python packages with pip?", "should_refuse": true}

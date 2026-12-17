@@ -189,18 +189,43 @@ def trace(m: dict):
                 pass
 
 
-def sources(m: dict, books: list):
+def source_line(name: str, catalogue: dict) -> str:
+    """Markdown naming a source: an article's authors, year, title, journal and DOI link, or a
+    book's author and Gutenberg link, plus its license (CC BY asks for credit and the license)."""
+    info = catalogue.get(name, {})
+    if info.get("kind") == "article":
+        return (f":blue-badge[{t('hb_kind_article')}] {info['authors']} ({info['year']}). "
+                f"[{info['title']}]({info['url']}). *{info['journal']}*. "
+                f":gray[[{t('hb_license')}]({info['license']})]")
+    link = f"[{name}]({info['url']})" if info.get("url") else name
+    return (f":green-badge[{t('hb_kind_book')}] {link}"
+            + (f", {info['author']}" if info.get("author") else "")
+            + (f". :gray[{t('hb_public_domain')}]" if info.get("url") else ""))
+
+
+def sources(m: dict, catalogue: dict):
     cited = coach.cited_passages(m["content"], m["sources"])
     others = [s for s in m["sources"] if s not in cited]
     with st.expander(t("hb_passages", n=len(m["sources"])), icon=":material/menu_book:"):
         for s in cited + others:
             badge = f" :violet-badge[{t('hb_cited')}]" if s in cited else ""
             st.markdown(f"**{s['book']}** · {s['where']}{badge}  \n"
+                        f"{source_line(s['book'], catalogue)} · "
                         f":gray[{t('col_relevance')} {s['score']:.2f}]")
             st.caption(s["text"][:500] + ("…" if len(s["text"]) > 500 else ""))
 
 
-def show_chat(books: list):
+def all_sources(books_index):
+    """Every book and article the coach can cite, with links and licenses."""
+    n_books, n_articles = len(books_index.names("book")), len(books_index.names("article"))
+    with st.expander(t("hb_sources_list", books=n_books, articles=n_articles),
+                     icon=":material/library_books:"):
+        st.caption(t("hb_sources_intro"))
+        for name in books_index.names("article") + books_index.names("book"):
+            st.markdown(f"- {source_line(name, books_index.catalogue)}")
+
+
+def show_chat(books: list, catalogue: dict):
     for m in st.session_state.habit_chat:
         with st.chat_message(m["role"]):
             if m["role"] == "user":
@@ -210,7 +235,7 @@ def show_chat(books: list):
             if m.get("trace"):
                 trace(m)
             if m.get("sources"):
-                sources(m, books)
+                sources(m, catalogue)
 
 
 def answer(question: str, books_index):
@@ -268,7 +293,9 @@ def page():
         return
     books = books_index.books
 
-    st.caption(t("hb_caption"))
+    st.caption(t("hb_caption", books=len(books_index.names("book")),
+                 articles=len(books_index.names("article"))))
+    all_sources(books_index)
     toolbar()
     pending_plans()
     active_plans()
@@ -278,6 +305,6 @@ def page():
     if not st.session_state.habit_chat and not question:
         welcome()
         st.caption(t("hb_tab_note"))
-    show_chat(books)
+    show_chat(books, books_index.catalogue)
     if question:
         answer(question, books_index)
