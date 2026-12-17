@@ -5,6 +5,7 @@ import threading
 import streamlit as st
 
 import answer_cache
+import books
 import config
 import ingest
 import rag as rag_module
@@ -27,6 +28,15 @@ def load_demo(version: str):
     try:
         return rag_module.SlideRAG(embedder=load_embedder(), client=load_clients(version))
     except FileNotFoundError:  # no index/ folder: site runs upload-only
+        return None
+
+
+@st.cache_resource(show_spinner="Loading the habit books…")
+def load_books(version: str):
+    """The habit books' search index (Habits tab), or None if books.py hasn't built it."""
+    try:
+        return books.BookSearch.load(load_embedder())
+    except FileNotFoundError:
         return None
 
 

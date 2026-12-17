@@ -22,7 +22,7 @@ slides is translated for the search (and the translation is shown to the model n
 original), and the answer comes back in the question's language with key terms from the slides
 in parentheses, e.g. галлюцинация (hallucination).
 
-Five tabs:
+Six tabs:
 - **Ask** (English or 한국어): chat with the lecture slides. Citations appear as badges in the
   answer. Each answer shows how it was found (translation, hybrid search, which model answered,
   timings), the cited slides as images, a relevance table of the other slides searched, thumbs
@@ -53,6 +53,17 @@ Five tabs:
   it cites and any made-up citations. The names stay hidden until you vote for the better
   answer; votes from everyone add up in a leaderboard, next to the test-set results from
   `compare_models.py`.
+- **Habits**: a habit coach. Tell it what you keep putting off; it searches six public-domain
+  self-improvement books (William James on the laws of habit, Franklin's virtue chart, Bennett's
+  *How to Live on 24 Hours a Day*, Allen, Smiles, Marcus Aurelius), cites them as badges
+  ([Self Help, Chapter IX]), and suggests one small habit with a cue, a time and days. When you
+  agree it saves a plan as *pending*: only your **Approve** button activates it, and then offers
+  a weekly calendar reminder (.ics, in your browser's time zone). Check in each day (done /
+  skipped + why), see adherence, streak and the last 14 days, and ask for a **Weekly review**.
+  The coach is an AI model with tools (`search_books`, `propose_plan`, `log_checkin`,
+  `get_progress`, `list_plans`) using the same models and fallback as the rest of the site.
+  Plans and check-ins stay in your browser tab (the site is shared and its disk is wiped on
+  restart): **Save progress** downloads them as a file, **Restore progress** loads it back.
 
 **Mini games** ("Bored? Play a game" at the bottom of the sidebar) for a short break, both
 original and built from the course's vocabulary:
@@ -100,6 +111,8 @@ lecture title shown in the app.
 ## Run
 ```bash
 python ingest.py                     # build the index (re-run whenever slides change)
+python books.py                      # build the habit books' index (Habits tab)
+python books.py --eval               # its hit rate and refusal accuracy (eval/books_test_set.jsonl)
 python rag.py "What is RAG?"         # quick test in the terminal
 python -m streamlit run app.py       # website at http://localhost:8501
 python warm_cache.py                 # prepare instant answers and lecture summaries for the demo
@@ -226,13 +239,15 @@ correctness"), which all three models cited.
 pip install pytest
 python -m pytest -q
 ```
-533 tests in `tests/` cover keyword search, lecture mentions (English, Korean, Russian),
+662 tests in `tests/` cover keyword search, lecture mentions (English, Korean, Russian),
 language detection, slide titles and footer numbers (on PDFs generated in the test), merging,
 the lecture filter, translation of cross-language questions, refusals, model fallback and
 cooldowns across providers (including Groq's "try again in ..." limits), choosing a model,
 hiding `<think>` reasoning, streaming, citation formats, related-slide suggestions,
 practice-question checks, lecture summaries (what is sent, the length limit, which model
-writes them), the mini games' files and the saved-answer cache; 448 of them check that every
+writes them), the mini games' files, the saved-answer cache, and the habit coach (its tool
+loop and fallback, plan checks, the Approve rule, check-ins and streaks, the progress file,
+calendar reminders, book search and citations); most of them check that every
 interface text has a Russian and a Korean version using the same values. They use a fake embedder and a fake AI
 client, so they run in under a second with no API key, no internet, no Streamlit and no
 PyTorch. GitHub Actions runs them on every push (`.github/workflows/tests.yml`).
@@ -243,9 +258,11 @@ PyTorch. GitHub Actions runs them on every push (`.github/workflows/tests.yml`).
 | `ingest.py` | PDFs -> one chunk per slide (text, title, printed slide number) -> embeddings |
 | `rag.py` | search (hybrid + translation), prompts, model calls across providers, practice questions, lecture summaries |
 | `config.py` | settings and the provider list |
+| `books.py` | habit books (`data/books/`) -> passages -> embeddings (`index/books/`), and their search |
+| `coach.py` | the habit coach: prompt, tools, tool loop, plans and check-ins, progress file, calendar reminders |
 | `answer_cache.py`, `warm_cache.py` | saved answers and lecture summaries for an instant demo |
 | `app.py` | the website: page setup, sidebar, tabs |
-| `ui/` | one file per tab (`ask.py`, `summary.py`, `practice.py`, `browse.py`, `compare.py`), the mini games (`games.py`), plus shared helpers (`common.py`), server-wide caches (`resources.py`) and the interface text in English, Russian and Korean (`i18n.py`) |
+| `ui/` | one file per tab (`ask.py`, `summary.py`, `practice.py`, `browse.py`, `compare.py`, `habits.py`), the mini games (`games.py`), plus shared helpers (`common.py`), server-wide caches (`resources.py`) and the interface text in English, Russian and Korean (`i18n.py`) |
 | `evaluate.py`, `eval_quiz.py`, `compare_models.py` | measurements on `eval/test_set.jsonl` |
 | `tests/` | unit tests (no API key needed) |
 

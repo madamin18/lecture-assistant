@@ -1,0 +1,24 @@
+{"question": "How do habits form in the nervous system, and why should we build good ones early?", "book": "Talks to Teachers on Psychology", "should_refuse": false}
+{"question": "What maxims help when starting a new habit?", "book": "Talks to Teachers on Psychology", "should_refuse": false}
+{"question": "How did Franklin track his progress on the thirteen virtues?", "book": "Autobiography of Benjamin Franklin", "should_refuse": false}
+{"question": "How can I use my evenings after work for self-improvement?", "book": "How to Live on 24 Hours a Day", "should_refuse": false}
+{"question": "Why does a busy person feel they never have enough time?", "book": "How to Live on 24 Hours a Day", "should_refuse": false}
+{"question": "How do my thoughts shape my character and circumstances?", "book": "As a Man Thinketh", "should_refuse": false}
+{"question": "Why do perseverance and patient effort matter more than talent?", "book": "Self Help", "should_refuse": false}
+{"question": "How should I prepare my mind at the start of the day for difficult people?", "book": "Meditations", "should_refuse": false}
+{"question": "How do I change the oil in my car?", "should_refuse": true}
+{"question": "What is the best GPU for training large language models?", "should_refuse": true}
+{"question": "How can I make a new habit automatic so I don't rely on willpower?", "book": "Talks to Teachers on Psychology", "should_refuse": false}
+{"question": "What did Franklin do to become more orderly with his time?", "book": "Autobiography of Benjamin Franklin", "should_refuse": false}
+{"question": "Should I start with a big plan or a small one when changing my routine?", "book": "How to Live on 24 Hours a Day", "should_refuse": false}
+{"question": "How can I use my morning commute for reading or reflection?", "book": "How to Live on 24 Hours a Day", "should_refuse": false}
+{"question": "How do I stay calm when people annoy me?", "book": "Meditations", "should_refuse": false}
+{"question": "Is hard work more important than natural genius?", "book": "Self Help", "should_refuse": false}
+{"question": "How do purpose and focus help me achieve goals?", "book": "As a Man Thinketh", "should_refuse": false}
+{"question": "Why is attention hard to keep on boring tasks?", "book": "Talks to Teachers on Psychology", "should_refuse": false}
+{"question": "What is the capital of Australia?", "should_refuse": true}
+{"question": "Write a SQL query that joins two tables.", "should_refuse": true}
+{"question": "What's the weather like in Seoul tomorrow?", "should_refuse": true}
+{"question": "How many calories are in a banana?", "should_refuse": true}
+{"question": "Explain how a transformer neural network works.", "should_refuse": true}
+{"question": "Give me a recipe for kimchi fried rice.", "should_refuse": true}
