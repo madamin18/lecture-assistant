@@ -73,6 +73,86 @@ EN = {
     "practice": ":material/quiz: Practice exam",
     "browse": ":material/auto_stories: Browse lectures",
     "compare": ":material/compare_arrows: Compare models",
+    "habits": ":material/self_improvement: Habits",
+    # Habits tab
+    "hb_caption": "A habit coach: it turns advice from {books} classic books and {articles} "
+                  "peer-reviewed research articles into one small habit at a time. Every tip "
+                  "cites its source, and nothing is scheduled until you press **Approve**.",
+    "hb_sources_list": lambda books, articles: f"Sources: {books} books, {articles} research "
+                                                f"articles",
+    "hb_sources_intro": "Only texts that may be shared freely: public-domain books from Project "
+                        "Gutenberg, and open-access articles under a Creative Commons license "
+                        "(the article sections that describe methods are left out).",
+    "hb_kind_book": "Book",
+    "hb_kind_article": "Research",
+    "hb_license": "license",
+    "hb_public_domain": "public domain",
+    "hb_no_books": "The habit sources aren't indexed yet: run `python get_sources.py` and "
+                   "`python books.py`, then reload.",
+    "hb_tab_note": "Your plans and check-ins are kept only in this browser tab. Use **Save "
+                   "progress** to keep them, and **Restore progress** next time.",
+    "hb_review": "Weekly review",
+    "hb_review_q": "Please do my weekly review: check my progress on all my active habits and "
+                   "suggest what to change.",
+    "hb_new_chat": "New conversation",
+    "hb_download": "Save progress",
+    "hb_download_help": "Your plans and check-ins live only in this browser tab. Save them as a "
+                        "file, and restore it next time.",
+    "hb_restore": "Restore progress",
+    "hb_restore_upload": "A progress file saved from this tab (.json)",
+    "hb_restored": lambda n: f"Restored {n} plan{'s' * (n != 1)}",
+    "hb_restore_bad": "That file couldn't be restored: {reason}",
+    "hb_pending": "Waiting for your approval",
+    "hb_plan_line": "{cue} · {minutes} min · {time} · {days}",
+    "hb_weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "hb_approve": "Approve",
+    "hb_reject": "Reject",
+    "hb_approved": "Plan approved! Add it to your calendar under Your habits.",
+    "hb_rejected": "Plan rejected",
+    "hb_finished": "Habit finished. Well done!",
+    "hb_active": lambda n: f"Your habits ({n})",
+    "hb_none_active": "No habits yet. Ask the coach for one below, then approve it.",
+    "hb_adherence": "Done (28 days)",
+    "hb_streak": "Streak",
+    "hb_last_days": "Last 14 days",
+    "hb_days_help": "Green: done · red: skipped · grey: no check-in",
+    "hb_skip_reasons": "Recent reasons for skipping: {notes}",
+    "hb_checkin": "Today's check-in",
+    "hb_done": "Done",
+    "hb_skipped": "Skipped",
+    "hb_note": "Note (optional, e.g. why you skipped)",
+    "hb_save_checkin": "Save check-in",
+    "hb_checkin_saved": "Check-in saved",
+    "hb_calendar": "Add to calendar (.ics)",
+    "hb_finish": "Finish habit",
+    "hb_welcome_title": "Turn what you read into habits you keep",
+    "hb_welcome_text": "Tell the coach what you'd like to do more often, or what you keep putting "
+                       "off. It looks for advice in the books, suggests one small habit with a "
+                       "time and a cue, and saves it as a plan once you agree. You approve it, "
+                       "add it to your calendar, and check in each day.",
+    "hb_try": "Try asking",
+    "hb_starters": {
+        ":material/menu_book: I keep postponing my lecture review":
+            "I want to review my lecture notes every day, but I keep postponing it.",
+        ":material/schedule: Use my evenings better":
+            "How can I use my evenings after classes better instead of wasting them?",
+        ":material/wb_sunny: Start a morning routine":
+            "I'd like to start a short morning routine before my classes.",
+        ":material/sentiment_calm: Stay calm before exams":
+            "How can I stay calm and focused when exams make me anxious?",
+    },
+    "hb_placeholder": "What habit do you want to build?",
+    "hb_thinking": "Looking in the books…",
+    "hb_trace": lambda n, s: f"{n} passage{'s' * (n != 1)} from the books · answered in {s:.1f} s",
+    "hb_tool_search_books": "Searched the books",
+    "hb_tool_propose_plan": "Proposed a plan (waiting for your approval)",
+    "hb_tool_log_checkin": "Saved a check-in",
+    "hb_tool_get_progress": "Looked at your progress",
+    "hb_tool_list_plans": "Looked at your plans",
+    "hb_passages": lambda n: f"Passages from the books ({n})",
+    "hb_cited": "cited",
+    "hb_stuck": "Sorry, I got stuck working that out. Could you say it another way?",
+    "hb_proposed_toast": "A new plan is waiting for your approval above the chat",
 
     # uploads
     "upload_bad_pdf": "**{name}** couldn't be opened as a PDF.",
@@ -352,6 +432,91 @@ RU = {
     "practice": ":material/quiz: Пробный экзамен",
     "browse": ":material/auto_stories: Слайды лекций",
     "compare": ":material/compare_arrows: Сравнить модели",
+    "habits": ":material/self_improvement: Привычки",
+    # Habits tab
+    "hb_caption": "Коуч по привычкам: превращает советы из классических книг ({books}) и "
+                  "рецензируемых научных статей ({articles}) в одну маленькую привычку за раз. "
+                  "Каждый совет ссылается на источник, и ничего не попадает в расписание, пока "
+                  "вы не нажмёте **Одобрить**.",
+    "hb_sources_list": lambda books, articles: (
+        f"Источники: {books} {plural_ru(books, 'книга', 'книги', 'книг')}, {articles} "
+        f"{plural_ru(articles, 'научная статья', 'научные статьи', 'научных статей')}"),
+    "hb_sources_intro": "Только тексты, которыми можно свободно делиться: книги в общественном "
+                        "достоянии из Project Gutenberg и статьи в открытом доступе под "
+                        "лицензией Creative Commons (разделы о методах исследования опущены).",
+    "hb_kind_book": "Книга",
+    "hb_kind_article": "Исследование",
+    "hb_license": "лицензия",
+    "hb_public_domain": "общественное достояние",
+    "hb_no_books": "Источники ещё не проиндексированы: запустите `python get_sources.py` "
+                   "и `python books.py`, затем обновите страницу.",
+    "hb_tab_note": "Планы и отметки хранятся только в этой вкладке браузера. Нажмите "
+                   "**Сохранить прогресс**, чтобы не потерять их, а в следующий раз — "
+                   "**Восстановить прогресс**.",
+    "hb_review": "Итоги недели",
+    "hb_review_q": "Подведи, пожалуйста, итоги недели: посмотри мой прогресс по всем активным "
+                   "привычкам и предложи, что изменить.",
+    "hb_new_chat": "Новый разговор",
+    "hb_download": "Сохранить прогресс",
+    "hb_download_help": "Планы и отметки хранятся только в этой вкладке браузера. Сохраните их "
+                        "в файл и восстановите в следующий раз.",
+    "hb_restore": "Восстановить прогресс",
+    "hb_restore_upload": "Файл прогресса, сохранённый на этой вкладке (.json)",
+    "hb_restored": lambda n: f"Восстановлено планов: {n}",
+    "hb_restore_bad": "Не удалось восстановить файл: {reason}",
+    "hb_pending": "Ждёт вашего одобрения",
+    "hb_plan_line": "{cue} · {minutes} мин · {time} · {days}",
+    "hb_weekdays": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+    "hb_approve": "Одобрить",
+    "hb_reject": "Отклонить",
+    "hb_approved": "План одобрен! Добавьте его в календарь в разделе «Ваши привычки».",
+    "hb_rejected": "План отклонён",
+    "hb_finished": "Привычка завершена. Отличная работа!",
+    "hb_active": lambda n: f"Ваши привычки ({n})",
+    "hb_none_active": "Привычек пока нет. Попросите коуча предложить одну ниже и одобрите её.",
+    "hb_adherence": "Выполнено (28 дней)",
+    "hb_streak": "Серия",
+    "hb_last_days": "Последние 14 дней",
+    "hb_days_help": "Зелёный: выполнено · красный: пропущено · серый: нет отметки",
+    "hb_skip_reasons": "Недавние причины пропусков: {notes}",
+    "hb_checkin": "Отметка за сегодня",
+    "hb_done": "Выполнено",
+    "hb_skipped": "Пропущено",
+    "hb_note": "Заметка (необязательно, например, почему пропустили)",
+    "hb_save_checkin": "Сохранить отметку",
+    "hb_checkin_saved": "Отметка сохранена",
+    "hb_calendar": "Добавить в календарь (.ics)",
+    "hb_finish": "Завершить привычку",
+    "hb_welcome_title": "Превратите прочитанное в привычки",
+    "hb_welcome_text": "Расскажите коучу, что вы хотите делать чаще или что постоянно "
+                       "откладываете. Он найдёт совет в книгах, предложит одну маленькую "
+                       "привычку со временем и подсказкой-триггером и сохранит её как план, "
+                       "когда вы согласитесь. Вы одобряете план, добавляете его в календарь и "
+                       "делаете отметку каждый день.",
+    "hb_try": "Попробуйте спросить",
+    "hb_starters": {
+        ":material/menu_book: Откладываю повторение лекций":
+            "Я хочу каждый день повторять конспекты лекций, но постоянно откладываю.",
+        ":material/schedule: Тратить вечера с пользой":
+            "Как лучше использовать вечера после занятий, а не тратить их впустую?",
+        ":material/wb_sunny: Утренний ритуал":
+            "Хочу начать короткий утренний ритуал перед занятиями.",
+        ":material/sentiment_calm: Спокойствие перед экзаменами":
+            "Как сохранять спокойствие и сосредоточенность, когда экзамены вызывают тревогу?",
+    },
+    "hb_placeholder": "Какую привычку вы хотите выработать?",
+    "hb_thinking": "Ищу в книгах…",
+    "hb_trace": lambda n, s: (f"{n} {plural_ru(n, 'отрывок', 'отрывка', 'отрывков')} из книг · "
+                              f"ответ за {s:.1f} с"),
+    "hb_tool_search_books": "Поиск по книгам",
+    "hb_tool_propose_plan": "Предложен план (ждёт вашего одобрения)",
+    "hb_tool_log_checkin": "Сохранена отметка",
+    "hb_tool_get_progress": "Просмотрен ваш прогресс",
+    "hb_tool_list_plans": "Просмотрены ваши планы",
+    "hb_passages": lambda n: f"Отрывки из книг ({n})",
+    "hb_cited": "цитируется",
+    "hb_stuck": "Извините, не получилось разобраться. Попробуйте сформулировать иначе.",
+    "hb_proposed_toast": "Новый план ждёт вашего одобрения над чатом",
 
     # uploads
     "upload_bad_pdf": "Не удалось открыть **{name}** как PDF.",
@@ -645,6 +810,85 @@ KO = {
     "practice": ":material/quiz: 모의고사",
     "browse": ":material/auto_stories: 강의 둘러보기",
     "compare": ":material/compare_arrows: 모델 비교",
+    "habits": ":material/self_improvement: 습관",
+    # Habits tab
+    "hb_caption": "습관 코치: 고전 {books}권과 동료 심사 연구 논문 {articles}편의 조언을 한 번에 "
+                  "하나씩 작은 습관으로 바꿔 줍니다. 모든 조언에는 출처가 표시되며, **승인**을 "
+                  "누르기 전에는 아무것도 일정에 추가되지 않습니다.",
+    "hb_sources_list": lambda books, articles: f"출처: 책 {books}권, 연구 논문 {articles}편",
+    "hb_sources_intro": "자유롭게 공유할 수 있는 자료만 사용합니다: Project Gutenberg의 퍼블릭 "
+                        "도메인 책과 크리에이티브 커먼즈 라이선스의 오픈 액세스 논문 (연구 방법 "
+                        "부분은 제외).",
+    "hb_kind_book": "책",
+    "hb_kind_article": "연구",
+    "hb_license": "라이선스",
+    "hb_public_domain": "퍼블릭 도메인",
+    "hb_no_books": "출처가 아직 색인되지 않았습니다. `python get_sources.py`와 "
+                   "`python books.py`를 실행한 뒤 새로고침하세요.",
+    "hb_tab_note": "계획과 체크인은 이 브라우저 탭에만 저장됩니다. **진행 상황 저장**으로 "
+                   "파일에 보관하고, 다음에 **진행 상황 복원**으로 불러오세요.",
+    "hb_review": "주간 점검",
+    "hb_review_q": "주간 점검을 해 주세요. 진행 중인 모든 습관의 진행 상황을 확인하고 무엇을 "
+                   "바꾸면 좋을지 제안해 주세요.",
+    "hb_new_chat": "새 대화",
+    "hb_download": "진행 상황 저장",
+    "hb_download_help": "계획과 체크인은 이 브라우저 탭에만 있습니다. 파일로 저장해 두었다가 "
+                        "다음에 복원하세요.",
+    "hb_restore": "진행 상황 복원",
+    "hb_restore_upload": "이 탭에서 저장한 진행 상황 파일 (.json)",
+    "hb_restored": lambda n: f"계획 {n}개를 복원했습니다",
+    "hb_restore_bad": "파일을 복원할 수 없습니다: {reason}",
+    "hb_pending": "승인 대기 중",
+    "hb_plan_line": "{cue} · {minutes}분 · {time} · {days}",
+    "hb_weekdays": ["월", "화", "수", "목", "금", "토", "일"],
+    "hb_approve": "승인",
+    "hb_reject": "거절",
+    "hb_approved": "계획이 승인되었습니다! '내 습관'에서 캘린더에 추가하세요.",
+    "hb_rejected": "계획을 거절했습니다",
+    "hb_finished": "습관을 마쳤습니다. 수고하셨어요!",
+    "hb_active": lambda n: f"내 습관 ({n})",
+    "hb_none_active": "아직 습관이 없습니다. 아래에서 코치에게 요청한 뒤 승인하세요.",
+    "hb_adherence": "달성률 (28일)",
+    "hb_streak": "연속",
+    "hb_last_days": "최근 14일",
+    "hb_days_help": "초록: 완료 · 빨강: 건너뜀 · 회색: 체크인 없음",
+    "hb_skip_reasons": "최근 건너뛴 이유: {notes}",
+    "hb_checkin": "오늘의 체크인",
+    "hb_done": "완료",
+    "hb_skipped": "건너뜀",
+    "hb_note": "메모 (선택, 예: 건너뛴 이유)",
+    "hb_save_checkin": "체크인 저장",
+    "hb_checkin_saved": "체크인을 저장했습니다",
+    "hb_calendar": "캘린더에 추가 (.ics)",
+    "hb_finish": "습관 마치기",
+    "hb_welcome_title": "읽은 것을 지키는 습관으로",
+    "hb_welcome_text": "더 자주 하고 싶은 일이나 계속 미루는 일을 코치에게 말해 보세요. 코치가 "
+                       "책에서 조언을 찾아 시간과 신호(cue)가 정해진 작은 습관 하나를 제안하고, "
+                       "동의하면 계획으로 저장합니다. 계획을 승인하고 캘린더에 추가한 뒤 매일 "
+                       "체크인하세요.",
+    "hb_try": "이렇게 물어보세요",
+    "hb_starters": {
+        ":material/menu_book: 강의 복습을 자꾸 미뤄요":
+            "매일 강의 노트를 복습하고 싶은데 자꾸 미루게 돼요.",
+        ":material/schedule: 저녁 시간을 잘 쓰고 싶어요":
+            "수업이 끝난 뒤 저녁 시간을 낭비하지 않고 더 잘 쓰려면 어떻게 해야 하나요?",
+        ":material/wb_sunny: 아침 루틴 시작하기":
+            "수업 전에 짧은 아침 루틴을 시작하고 싶어요.",
+        ":material/sentiment_calm: 시험 전 마음 다스리기":
+            "시험 때문에 불안할 때 어떻게 차분하고 집중할 수 있을까요?",
+    },
+    "hb_placeholder": "어떤 습관을 만들고 싶으세요?",
+    "hb_thinking": "책에서 찾는 중…",
+    "hb_trace": lambda n, s: f"책 구절 {n}개 · {s:.1f}초 만에 답변",
+    "hb_tool_search_books": "책 검색",
+    "hb_tool_propose_plan": "계획 제안 (승인 대기 중)",
+    "hb_tool_log_checkin": "체크인 저장",
+    "hb_tool_get_progress": "진행 상황 확인",
+    "hb_tool_list_plans": "계획 목록 확인",
+    "hb_passages": lambda n: f"책 구절 ({n})",
+    "hb_cited": "인용됨",
+    "hb_stuck": "죄송합니다, 답을 정리하지 못했어요. 다르게 말씀해 주시겠어요?",
+    "hb_proposed_toast": "새 계획이 채팅 위에서 승인을 기다리고 있습니다",
 
     # uploads
     "upload_bad_pdf": "**{name}** 파일을 PDF로 열 수 없습니다.",

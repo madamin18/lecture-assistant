@@ -1,6 +1,6 @@
 """Step 3: the website.  Run:  python -m streamlit run app.py
 
-Five tabs (each in ui/):
+Six tabs (each in ui/):
   Ask              chat with the slides; each answer shows how it was found and the slides it
                    came from, with follow-up suggestions
   Summary          a one-page summary of a lecture (overview, key points, key terms), each point
@@ -9,6 +9,8 @@ Five tabs (each in ui/):
   Browse lectures  lecture cards and a slide viewer, with shortcuts to ask about a slide or
                    get quizzed on a lecture
   Compare models   the same question to 2-3 AI models side by side, with votes
+  Habits           a habit coach: small habits from self-improvement books, with citations,
+                   an Approve step, calendar reminders and check-ins
 
 Visitors can upload their own lecture PDFs (kept in memory for their browser tab only, never
 saved on the server). With no uploads, the site uses the course slides in index/ (built by
@@ -23,6 +25,8 @@ from pathlib import Path
 import streamlit as st
 
 import answer_cache
+import books
+import coach
 import config
 import ingest
 import rag as rag_module
@@ -31,15 +35,17 @@ import ui.browse
 import ui.common
 import ui.compare
 import ui.games
+import ui.habits
 import ui.i18n
 import ui.practice
 import ui.resources
 import ui.summary
 
 # Reloaded in this order (each module after the ones it imports).
-MODULES = (config, answer_cache, ingest, rag_module, ui.i18n, ui.resources, ui.common,
-           ui.ask, ui.practice, ui.browse, ui.summary, ui.compare, ui.games)
-DATA_FILES = ("index/chunks.json", "index/answer_cache.json", "index/summaries.json")
+MODULES = (config, answer_cache, ingest, rag_module, books, coach, ui.i18n, ui.resources,
+           ui.common, ui.ask, ui.practice, ui.browse, ui.summary, ui.compare, ui.habits, ui.games)
+DATA_FILES = ("index/chunks.json", "index/answer_cache.json", "index/summaries.json",
+              "index/books/chunks.json")
 
 
 def sync_secrets():
@@ -247,4 +253,4 @@ mode = st.segmented_control("Mode", c.MODES, required=True, key="mode", format_f
                             label_visibility="collapsed", width="stretch")
 
 {c.SUMMARY: ui.summary.page, c.PRACTICE: ui.practice.page, c.BROWSE: ui.browse.page,
- c.COMPARE: ui.compare.page}.get(mode, ui.ask.page)()
+ c.COMPARE: ui.compare.page, c.HABITS: ui.habits.page}.get(mode, ui.ask.page)()

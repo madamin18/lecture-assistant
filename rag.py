@@ -597,6 +597,31 @@ class SlideRAG:
             return text
         return self._give_up(errors, info)
 
+    def complete(self, messages: list, info: dict | None = None, model: str | None = None,
+                 fallback: bool = True, **kwargs):
+        """Like chat(), but returns the whole reply message, so it can carry tool calls (pass
+        tools=[...] in kwargs). Used by the habit coach. A reply with neither text nor tool calls
+        counts as a failure (next model). Returns None if every model is busy."""
+        kwargs.setdefault("temperature", 0)
+        errors = []
+        for ref in self._attempts(model, fallback):
+            provider, name = split_ref(ref)
+            try:
+                resp = self.client_for(provider).chat.completions.create(
+                    model=name, messages=messages, **kwargs)
+            except (APIStatusError, APIConnectionError) as e:
+                self._failed(ref, e, errors)
+                continue
+            msg = resp.choices[0].message if resp.choices else None
+            if msg is None or not (strip_thinking(msg.content or "").strip()
+                                   or getattr(msg, "tool_calls", None)):
+                print(f"[warn] {ref} returned an empty reply, trying next model...")
+                continue
+            if info is not None:
+                info.update(model=ref, failed=_failures(errors))
+            return msg
+        return self._give_up(errors, info)
+
     def stream(self, messages: list, info: dict | None = None, model: str | None = None,
                fallback: bool = True):
         """Like chat(), but yields the answer piece by piece as it is written.
